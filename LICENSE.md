@@ -1,0 +1,8 @@
+# License
+
+Kurumi for VS Code is dual-licensed under either:
+
+- MIT License (`LICENSE-MIT`)
+- Apache License, Version 2.0 (`LICENSE-APACHE`)
+
+at your option.

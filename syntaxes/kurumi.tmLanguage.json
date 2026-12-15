@@ -1,0 +1,198 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Kurumi",
+  "scopeName": "source.kurumi",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#function-declaration" },
+    { "include": "#keywords" },
+    { "include": "#booleans" },
+    { "include": "#types" },
+    { "include": "#builtin-functions" },
+    { "include": "#function-calls" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-slash.kurumi",
+      "match": "(//).*$",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.kurumi" }
+      }
+    },
+    "strings": {
+      "name": "string.quoted.double.kurumi",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.kurumi" }
+      },
+      "end": "(\")|(?=$)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.string.end.kurumi" }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.kurumi",
+          "match": "\\\\[\"\\\\nrt0]"
+        },
+        {
+          "name": "invalid.illegal.escape.kurumi",
+          "match": "\\\\."
+        },
+        {
+          "name": "invalid.illegal.escape.kurumi",
+          "match": "\\\\(?=$)"
+        },
+        {
+          "name": "invalid.illegal.character.kurumi",
+          "match": "[\\x00-\\x09\\x0b\\x0c\\x0e-\\x1f]"
+        }
+      ]
+    },
+    "function-declaration": {
+      "patterns": [
+        {
+          "name": "meta.function.kurumi",
+          "begin": "\\b(fn)\\b[ \\t]+(?!(?:fn|let|var|if|else|return|true|false|int|i64|bool|str|unit)\\b)([A-Za-z_][A-Za-z_0-9]*)[ \\t]*(\\()",
+          "beginCaptures": {
+            "1": { "name": "storage.type.function.kurumi" },
+            "2": { "name": "entity.name.function.kurumi" },
+            "3": { "name": "punctuation.section.parens.begin.kurumi" }
+          },
+          "end": "(\\))|(?=\\{|\\bfn\\b)",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.parens.end.kurumi" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#keywords" },
+            { "include": "#booleans" },
+            { "include": "#types" },
+            {
+              "name": "variable.parameter.kurumi",
+              "match": "\\b([A-Za-z_][A-Za-z_0-9]*)(?=[ \\t]*:)"
+            },
+            {
+              "name": "punctuation.separator.colon.kurumi",
+              "match": ":"
+            },
+            {
+              "name": "punctuation.separator.comma.kurumi",
+              "match": ","
+            }
+          ]
+        },
+        {
+          "match": "\\b(fn)\\b[ \\t]+(?!(?:fn|let|var|if|else|return|true|false|int|i64|bool|str|unit)\\b)([A-Za-z_][A-Za-z_0-9]*)\\b",
+          "captures": {
+            "1": { "name": "storage.type.function.kurumi" },
+            "2": { "name": "entity.name.function.kurumi" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.kurumi",
+          "match": "\\b(if|else)\\b"
+        },
+        {
+          "name": "keyword.control.flow.return.kurumi",
+          "match": "\\b(return)\\b"
+        },
+        {
+          "name": "storage.type.function.kurumi",
+          "match": "\\b(fn)\\b"
+        },
+        {
+          "name": "storage.type.kurumi",
+          "match": "\\b(let|var)\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "name": "constant.language.boolean.kurumi",
+      "match": "\\b(true|false)\\b"
+    },
+    "types": {
+      "name": "support.type.primitive.kurumi",
+      "match": "\\b(int|i64|bool|str|unit)\\b"
+    },
+    "builtin-functions": {
+      "name": "support.function.builtin.kurumi",
+      "match": "\\b(print)(?=[ \\t]*\\()"
+    },
+    "function-calls": {
+      "name": "entity.name.function.call.kurumi",
+      "match": "\\b([A-Za-z_][A-Za-z_0-9]*)(?=[ \\t]*\\()"
+    },
+    "numbers": {
+      "name": "constant.numeric.integer.decimal.kurumi",
+      "match": "(?<![A-Za-z0-9_])[0-9]+"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.kurumi",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.kurumi",
+          "match": "\\+="
+        },
+        {
+          "name": "keyword.operator.logical.kurumi",
+          "match": "\\|\\||&&"
+        },
+        {
+          "name": "keyword.operator.comparison.kurumi",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.kurumi",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.logical.kurumi",
+          "match": "!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.kurumi",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.block.begin.kurumi",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.kurumi",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.parens.begin.kurumi",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.kurumi",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.comma.kurumi",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.colon.kurumi",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}

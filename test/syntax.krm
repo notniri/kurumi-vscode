@@ -1,0 +1,37 @@
+// Kurumi 0.1.0-alpha.1 syntax fixture
+fn sum_range(
+    start: int,
+    limit: i64
+) -> int {
+    if start > limit {
+        return 0
+    }
+    return start + sum_range(start + 1, limit)
+}
+
+fn check_flags(a: bool, b: bool) -> bool {
+    let both: bool = a && b
+    let either = a || !b
+    return both != either
+}
+
+fn format_greeting(name: str) -> str {
+    return "Hello, \"" + name + "\"\n\tPath: C:\\kurumi\r\0"
+}
+
+fn noop() -> unit {
+    return
+}
+
+fn main() {
+    var total = 0
+    total += sum_range(1, 5)
+    let ok = (total == 15) && (total >= 10) && (total <= 20) && (total % 5 == 0)
+    let calc = (total * 2 - 4) / 2
+    if ok && check_flags(true, false) && calc == 13 {
+        print(format_greeting("Kurumi"))
+        noop()
+    } else {
+        print("unexpected {braces} are literal // not a comment")
+    }
+}
