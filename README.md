@@ -1,6 +1,6 @@
 # Kurumi for VS Code
 
-Official language support for the [Kurumi](https://kurumilang.gitbook.io/kurumi-docs) programming language in Visual Studio Code and Code OSS.
+Official language support for the [Kurumi](https://kurumi.run) programming language in Visual Studio Code and Code OSS.
 
 Target language version: **Kurumi 0.1.0-alpha.1**.
 
@@ -38,6 +38,7 @@ code-oss --install-extension kurumi-0.1.0.vsix
 
 ## Links
 
+- [Official Website](https://kurumi.run)
 - [Kurumi Documentation](https://kurumilang.gitbook.io/kurumi-docs)
 - [Source Repository](https://github.com/notniri/kurumi-vscode)
 - [Issue Tracker](https://github.com/notniri/kurumi-vscode/issues)
