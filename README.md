@@ -39,7 +39,7 @@ code-oss --install-extension kurumi-0.1.0.vsix
 ## Links
 
 - [Official Website](https://kurumi.run)
-- [Kurumi Documentation](https://kurumilang.gitbook.io/kurumi-docs)
+- [Kurumi Documentation](https://docs.kurumi.run)
 - [Source Repository](https://github.com/notniri/kurumi-vscode)
 - [Issue Tracker](https://github.com/notniri/kurumi-vscode/issues)
 - Maintainer: [@notniri](https://github.com/notniri)
